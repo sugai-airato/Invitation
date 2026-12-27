@@ -96,13 +96,17 @@
 
   const send = (data) => C.endpoint ? call({ action: "reply", token, ...data }) : new Promise((r) => setTimeout(r, 600)); // 送信先がなければ見本モード
 
-  const show = (data) => {
+  const show = (data, bank) => {
     const rows = [["氏名", data.name + (data.maiden ? `(旧姓 ${data.maiden})` : "")], ["クラス", data.klass], ["出欠", data.attend], ["二次会", data.after], ["メール", data.email], ["メッセージ", data.message]];
     $("summary").replaceChildren(...rows.filter((r) => r[1]).map(([k, v]) => {
       const d = document.createElement("div"), t = document.createElement("dt"), s = document.createElement("dd");
       t.textContent = k; s.textContent = v; d.append(t, s); return d;
     }));
     $("stamp").textContent = data.attend;
+    if ($("bankBox")) {
+      $("bankBox").hidden = !bank || data.attend !== "出席";
+      $("bank").textContent = (bank || "").split("、").join("\n");
+    }
     if ($("lineBox")) {
       $("lineBox").hidden = !line || data.attend === "欠席";
       $("hello").textContent = `同窓会の件です。3年${data.klass}の${data.name}${data.maiden ? `(旧姓 ${data.maiden})` : ""}です。`;
@@ -131,7 +135,7 @@
     try {
       const json = await send(data);
       people(json ? json.count : shown + (data.attend === "出席" ? 1 : 0));
-      show(data);
+      show(data, json ? json.bank : C.bank);
     }
     catch (err) {
       if (err.code === "closed") { busy = false; return lock(); }

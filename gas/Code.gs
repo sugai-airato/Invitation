@@ -20,6 +20,7 @@ const SETTINGS = [
   ["地図のURL", "venueMapUrl", "Googleマップの共有リンク"],
   ["会費", "fee", "例: 6,000円"],
   ["支払い方法", "payment", ""],
+  ["振込先", "bank", "「、」で区切ると改行される。「出席」と回答した人にだけ表示する"],
   ["クラス", "classes", "「、」で区切る"],
   ["二次会", "afterParty", "「あり」にすると、二次会の出欠も聞く"],
   ["幹事の表示名", "organizer", ""],
@@ -115,6 +116,7 @@ function open_(data, conf) {
   }
   const event = Object.assign({}, conf);
   delete event.passwords;
+  delete event.bank; // 口座は「出席」の回答への返事でだけ渡す
   return { ok: true, token: token_(conf), event: event, count: count_() };
 }
 
@@ -164,7 +166,9 @@ function reply_(data, conf) {
     SpreadsheetApp.flush();
     CacheService.getScriptCache().remove("count");
   });
-  return { ok: true, count: count_() };
+  const result = { ok: true, count: count_() };
+  if (v.attend === "出席" && conf.bank) result.bank = conf.bank;
+  return result;
 }
 
 function withLock_(fn) {

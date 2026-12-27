@@ -126,3 +126,5 @@ footer{background:linear-gradient(#fdeeeb,#fff);text-align:center;padding:clamp(
 .copy{display:flex;align-items:center;gap:10px;margin:14px 0;padding:8px 8px 8px 14px;background:#fff;border:1px solid var(--line);text-align:left}
 .copy span{flex:1;user-select:all;-webkit-user-select:all}
 .copy button{width:auto;min-height:44px;margin:0;padding:0 14px;font-size:16px;flex:none}
+.line p+p{margin-top:10px}
+.bank{padding:12px;background:#fff;border:1px solid var(--line);font-size:19px;line-height:1.8;white-space:pre-line;user-select:text}
