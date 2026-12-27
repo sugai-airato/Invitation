@@ -25,7 +25,7 @@ const SETTINGS = [
   ["クラス", "classes", "「、」で区切る"],
   ["二次会", "afterParty", "「あり」にすると、二次会の出欠も聞く"],
   ["幹事の表示名", "organizer", ""],
-  ["LINE ID", "lineId", "幹事のLINE ID。LINEアプリで作った友だち追加のURLでもよい"],
+  ["LINE ID", "lineId", "公式LINEのID(@で始まる)。友だち追加のURL(https://lin.ee/ など)でもよい"],
   ["電話番号", "phone", "載せない場合は空にする"],
   ["メールアドレス", "mail", "問い合わせ用。載せない場合は空にする"],
   ["問い合わせ方法", "contactText", ""],

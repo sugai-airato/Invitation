@@ -53,8 +53,9 @@
   C.classes.forEach((c) => $("klass").add(new Option(c, c)));
   if (C.venueMapUrl) { $("map").href = C.venueMapUrl; $("map").hidden = false; }
   if (C.contactUrl) $("contact").href = C.contactUrl;
-  // LINE IDでも、LINEアプリで作った友だち追加のURLでもよい
-  const line = !C.lineId ? "" : C.lineId.startsWith("https://line.me/") ? C.lineId : "https://line.me/ti/p/~" + encodeURIComponent(C.lineId);
+  // 公式LINEのID(@で始まる)、友だち追加のURL、個人のLINE IDのどれでもよい
+  const lineUrl = (id) => /^https:\/\/(line\.me|lin\.ee)\//.test(id) ? id : /^[@＠]/.test(id) ? "https://line.me/R/ti/p/%40" + encodeURIComponent(id.slice(1)) : "https://line.me/ti/p/~" + encodeURIComponent(id);
+  const line = C.lineId ? lineUrl(C.lineId) : "";
   if (line) document.querySelectorAll("[data-line]").forEach((a) => { a.href = line; a.hidden = false; });
   if ($("tel") && C.phone) { $("tel").href = "tel:" + C.phone.replace(/[^\d+]/g, ""); $("tel").textContent = "電話 " + C.phone; $("tel").hidden = false; }
   if ($("mail") && C.mail) { $("mail").href = "mailto:" + C.mail; $("mail").textContent = C.mail; $("mail").hidden = false; }
