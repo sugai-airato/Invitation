@@ -1,6 +1,23 @@
 {
   const C = window.CONFIG;
   const $ = (id) => document.getElementById(id);
+  let token = ""; // パスワードが合った人に、Apps Scriptが渡す通行証
+
+  // 失敗時は、Apps Scriptが返した理由を code に入れて投げる
+  const call = async (data) => {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 30000);
+    try {
+      // text/plain にして、Apps Scriptが対応していないCORSの事前確認を避ける
+      const res = await fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: stop.signal });
+      const json = await res.json();
+      if (!json.ok) throw Object.assign(new Error("refused"), { code: json.error });
+      return json;
+    } finally { clearTimeout(timer); }
+  };
+
+  // ページ本体。開催情報がそろってから1回だけ呼ぶ
+  const run = () => {
   const form = $("form");
   const DAY = 86400000;
 
@@ -58,17 +75,7 @@
   };
   form.addEventListener("change", (e) => { const n = e.target.name; if (RULES[n] && $("e-" + n).textContent) check(n); });
 
-  const send = async (data) => {
-    if (!C.endpoint) return new Promise((r) => setTimeout(r, 600)); // 見本モード
-    const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 30000);
-    try {
-      // text/plain にして、Apps Scriptが対応していないCORSの事前確認を避ける
-      const res = await fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: stop.signal });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || "failed");
-    } finally { clearTimeout(timer); }
-  };
+  const send = (data) => C.endpoint ? call({ action: "reply", token, ...data }) : new Promise((r) => setTimeout(r, 600)); // 送信先がなければ見本モード
 
   const show = (data) => {
     const rows = [["氏名", data.name + (data.maiden ? `(旧姓 ${data.maiden})` : "")], ["クラス", data.klass], ["出欠", data.attend], ["二次会", data.after], ["メール", data.email], ["メッセージ", data.message]];
@@ -98,9 +105,61 @@
     busy = $("send").disabled = true;
     $("send").textContent = "送信しています…";
     try { await send(data); show(data); }
-    catch { fail("送信を確認できませんでした。入力内容は残っています。電波のよい場所で、もう一度お試しください。うまくいかないときは、" + contact()); }
+    catch (err) {
+      if (err.code === "closed") { busy = false; return lock(); }
+      if (err.code === "token") fail("パスワードの確認が必要になりました。入力内容を控えてから、ページを開き直してください。");
+      else fail("送信を確認できませんでした。入力内容は残っています。電波のよい場所で、もう一度お試しください。うまくいかないときは、" + contact());
+    }
     busy = $("send").disabled = false;
     $("send").textContent = "回答を送る";
   });
   $("again").addEventListener("click", () => { $("done").hidden = true; $("formView").hidden = false; el("name").focus(); });
+  };
+
+  const gate = $("gate");
+  const KEY = "dousoukai-pass";
+  const store = (v) => { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch {} };
+  const saved = () => { try { return sessionStorage.getItem(KEY); } catch { return ""; } };
+  const enter = (json) => {
+    if (json) { token = json.token; store(token); Object.assign(C, json.event); }
+    run();
+    document.body.classList.remove("locked");
+    gate.hidden = true;
+  };
+
+  if (!gate) run();
+  else {
+    const input = $("pass"), button = $("open"), err = $("e-pass");
+    const wait = (on) => { button.disabled = on; button.textContent = on ? "確認しています…" : "招待状を開く"; };
+    const say = (msg) => { err.textContent = msg; input.setAttribute("aria-invalid", Boolean(msg)); };
+    const MSG = {
+      password: "名字が違うようです。ひらがなで、名字だけを入力してください。",
+      busy: "間違いが続いたため、入力を一時的に止めています。10分ほどおいてから、もう一度お試しください。",
+    };
+    // 見本モードの照合用。本番ではApps Scriptが照合するので、ここは使われない
+    const sample = (v) => (C.samplePasswords || []).includes(v.normalize("NFKC").replace(/\s/g, "").replace(/(先生|せんせい)$/, "").replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)));
+
+    gate.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (button.disabled) return;
+      if (!input.value.trim()) { say("先生の名字を入力してください。"); return input.focus(); }
+      say(""); wait(true);
+      try {
+        if (C.endpoint) enter(await call({ action: "open", password: input.value }));
+        else if (sample(input.value)) enter();
+        else throw Object.assign(new Error("refused"), { code: "password" });
+        scrollTo(0, 0);
+        $("card").focus({ preventScroll: true });
+      } catch (ex) {
+        say(MSG[ex.code] || "確認できませんでした。電波のよい場所で、もう一度お試しください。");
+        input.focus();
+      }
+      wait(false);
+    });
+
+    if (C.endpoint && saved()) {
+      wait(true);
+      call({ action: "open", token: saved() }).then(enter).catch((ex) => { if (ex.code === "token") store(""); }).finally(() => wait(false));
+    }
+  }
 }
