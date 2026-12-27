@@ -96,7 +96,7 @@
 
   const send = (data) => C.endpoint ? call({ action: "reply", token, ...data }) : new Promise((r) => setTimeout(r, 600)); // 送信先がなければ見本モード
 
-  const show = (data, bank) => {
+  const show = (data, { bank, bankNote }) => {
     const rows = [["氏名", data.name + (data.maiden ? `(旧姓 ${data.maiden})` : "")], ["クラス", data.klass], ["出欠", data.attend], ["二次会", data.after], ["メール", data.email], ["メッセージ", data.message]];
     $("summary").replaceChildren(...rows.filter((r) => r[1]).map(([k, v]) => {
       const d = document.createElement("div"), t = document.createElement("dt"), s = document.createElement("dd");
@@ -106,6 +106,7 @@
     if ($("bankBox")) {
       $("bankBox").hidden = !bank || data.attend !== "出席";
       $("bank").textContent = (bank || "").split("、").join("\n");
+      $("bankNote").textContent = bankNote || "";
     }
     if ($("lineBox")) {
       $("lineBox").hidden = !line || data.attend === "欠席";
@@ -135,7 +136,7 @@
     try {
       const json = await send(data);
       people(json ? json.count : shown + (data.attend === "出席" ? 1 : 0));
-      show(data, json ? json.bank : C.bank);
+      show(data, json || C);
     }
     catch (err) {
       if (err.code === "closed") { busy = false; return lock(); }

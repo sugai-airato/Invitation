@@ -2,7 +2,7 @@
  * 同窓会ページの受け取り側(Google Apps Script)
  *
  * 1. スプレッドシートの「拡張機能」→「Apps Script」に、このファイルを貼り付ける
- * 2. 関数 setup を1回実行する(「設定」「回答」シートができる)
+ * 2. 関数 setup を1回実行する(「設定」「回答」「集計」シートができる)
  * 3. 「設定」シートにパスワードと開催情報を入力する
  * 4. ウェブアプリとしてデプロイする(実行: 自分、アクセス: 全員)
  *
@@ -21,6 +21,7 @@ const SETTINGS = [
   ["会費", "fee", "例: 6,000円"],
   ["支払い方法", "payment", ""],
   ["振込先", "bank", "「、」で区切ると改行される。「出席」と回答した人にだけ表示する"],
+  ["振込の案内", "bankNote", "振込の期限や返金の条件。振込先と一緒に表示する"],
   ["クラス", "classes", "「、」で区切る"],
   ["二次会", "afterParty", "「あり」にすると、二次会の出欠も聞く"],
   ["幹事の表示名", "organizer", ""],
@@ -31,6 +32,8 @@ const SETTINGS = [
   ["問い合わせのURL", "contactUrl", "任意"],
 ];
 const HEADERS = ["受信日時", "氏名", "旧姓", "クラス", "出欠", "二次会", "メール", "メッセージ"];
+const SUMMARY = ["クラス", "氏名", "旧姓", "出欠", "二次会", "メール", "回答日時", "LINE交換", "入金", "メモ"];
+const LIST_ROW = 5;        // 「集計」シートの一覧が始まる行
 const MAX_MISSES = 40;     // この回数を間違えられたら、しばらく全員の入力を止める
 const MISS_WINDOW = 600;   // 秒
 const COUNT_CACHE = 15;    // 参加人数を数え直す間隔(秒)
@@ -51,6 +54,13 @@ function setup() {
     const s = book.insertSheet("回答");
     s.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     s.setFrozenRows(1);
+  }
+  if (!book.getSheetByName("集計")) {
+    const s = book.insertSheet("集計");
+    s.getRange(1, 1, 1, 5).setValues([["出席", "欠席", "未定", "二次会に参加", "入金済み"]]);
+    s.getRange(2, 1, 1, 5).setFormulas([['=COUNTIF(D5:D,"出席")', '=COUNTIF(D5:D,"欠席")', '=COUNTIF(D5:D,"未定")', '=COUNTIF(E5:E,"参加")', "=COUNTIF(I5:I,TRUE)"]]);
+    s.getRange(LIST_ROW - 1, 1, 1, SUMMARY.length).setValues([SUMMARY]);
+    s.setFrozenRows(LIST_ROW - 1);
   }
 }
 
@@ -116,27 +126,79 @@ function open_(data, conf) {
   }
   const event = Object.assign({}, conf);
   delete event.passwords;
+  delete event.bankNote;
   delete event.bank; // 口座は「出席」の回答への返事でだけ渡す
   return { ok: true, token: token_(conf), event: event, count: count_() };
 }
 
-// 「出席」の人数だけを返す(名前は返さない)。同じ人の回答は最後の1件を数える
+// 同じ人(氏名・旧姓・クラスが同じ)の回答は、最後の1件だけを使う
+function key_(name, maiden, klass) {
+  return [name, maiden, klass].map((x) => String(x).normalize("NFKC").replace(/\s/g, "")).join("|");
+}
+
+function latest_() {
+  const s = book_().getSheetByName("回答");
+  const last = s.getLastRow();
+  const map = {};
+  if (last > 1) {
+    s.getRange(2, 1, last - 1, HEADERS.length).getDisplayValues().forEach((r) => { if (r[1]) map[key_(r[1], r[2], r[3])] = r; });
+  }
+  return map;
+}
+
+// 「出席」の人数だけを返す(名前は返さない)
 function count_() {
   const cache = CacheService.getScriptCache();
   const hit = cache.get("count");
   if (hit !== null) return Number(hit);
-  const s = book_().getSheetByName("回答");
-  const last = s.getLastRow();
-  const latest = {};
-  if (last > 1) {
-    s.getRange(2, 2, last - 1, 4).getDisplayValues().forEach((r) => {
-      const key = r.slice(0, 3).map((x) => x.normalize("NFKC").replace(/\s/g, "")).join("|");
-      if (r[0]) latest[key] = r[3];
-    });
-  }
-  const n = Object.keys(latest).filter((k) => latest[k] === "出席").length;
+  const map = latest_();
+  const n = Object.keys(map).filter((k) => map[k][4] === "出席").length;
   cache.put("count", String(n), COUNT_CACHE);
   return n;
+}
+
+// 「集計」シートを最新の回答に合わせる。幹事が手で付ける「LINE交換」「入金」「メモ」は人ごとに引き継ぐ
+function updateSummary() {
+  withLock_(writeSummary_);
+}
+
+function writeSummary_() {
+  const s = book_().getSheetByName("集計");
+  const width = SUMMARY.length;
+  const old = Math.max(0, s.getLastRow() - LIST_ROW + 1);
+  const marks = {};
+  const order = [];
+  if (old) {
+    s.getRange(LIST_ROW, 1, old, width).getValues().forEach((r) => {
+      if (!r[1]) return;
+      const k = key_(r[1], r[2], r[0]);
+      marks[k] = r.slice(7);
+      order.push(k);
+    });
+  }
+  const map = latest_();
+  const keys = order.filter((k) => map[k]).concat(Object.keys(map).filter((k) => !marks[k]));
+  const rows = keys.map((k) => {
+    const [at, name, maiden, klass, attend, after, email] = map[k];
+    return [klass, name, maiden, attend, after, email, at].map(safe_).concat(marks[k] || [false, false, ""]);
+  });
+  while (rows.length < old) rows.push(["", "", "", "", "", "", "", "", "", ""]); // 消えた人の行を空にする
+  if (!rows.length) return;
+  const lack = LIST_ROW + rows.length - 1 - s.getMaxRows();
+  if (lack > 0) s.insertRowsAfter(s.getMaxRows(), lack);
+  s.getRange(LIST_ROW, 1, rows.length, 7).setNumberFormat("@");
+  if (keys.length) s.getRange(LIST_ROW, 8, keys.length, 2).insertCheckboxes();
+  s.getRange(LIST_ROW, 1, rows.length, width).setValues(rows);
+}
+
+// スプレッドシートを開いたときに、手動で集計し直すメニューを出す
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("同窓会").addItem("集計を更新", "updateSummary").addToUi();
+}
+
+// 数式として実行させない
+function safe_(s) {
+  return /^[=+\-@'\t]/.test(s) ? "'" + s : s;
 }
 
 function reply_(data, conf) {
@@ -155,8 +217,7 @@ function reply_(data, conf) {
     && (!v.email || (v.email.length <= 254 && /^[^\s@]+@[^\s@]+$/.test(v.email)));
   if (!valid) return { ok: false, error: "input" };
 
-  const row = [v.name, v.maiden, v.klass, v.attend, v.after, v.email, v.message]
-    .map((s) => (/^[=+\-@'\t]/.test(s) ? "'" + s : s)); // 数式として実行させない
+  const row = [v.name, v.maiden, v.klass, v.attend, v.after, v.email, v.message].map(safe_);
   withLock_(() => {
     const s = book_().getSheetByName("回答");
     const n = s.getLastRow() + 1;
@@ -165,9 +226,11 @@ function reply_(data, conf) {
     s.getRange(n, 1).setNumberFormat("yyyy/mm/dd hh:mm:ss").setValue(new Date());
     SpreadsheetApp.flush();
     CacheService.getScriptCache().remove("count");
+    // 集計に失敗しても、保存できた回答は受け付ける(メニューの「集計を更新」で直せる)
+    try { writeSummary_(); } catch (err) { console.error(err); }
   });
   const result = { ok: true, count: count_() };
-  if (v.attend === "出席" && conf.bank) result.bank = conf.bank;
+  if (v.attend === "出席" && conf.bank) { result.bank = conf.bank; result.bankNote = conf.bankNote; }
   return result;
 }
 

@@ -1,59 +1,81 @@
-:root{color-scheme:light;--board:#24473b;--board2:#1b382e;--chalk:#f3f1e6;--yellow:#f2d873;--pink:#f4b6c0;--wood:#b98452;--wood2:#8a5a34;--paper:#e7e3d6;--ink:#2b2f2d;--red:#b3302a;--hand:"Yomogi","Klee One","Hiragino Maru Gothic ProN",cursive}
+/* 結婚式の招待状風。学年のジャージの赤を淡いグラデーションにして、白いカードとアネモネ、金色の葉 */
+:root{color-scheme:light;--main:#b0343f;--ink:#3b2327;--gold:#86662f;--line:#c9ad74;--red:#b3261e}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--board2);color:var(--ink);font:500 17px/1.8 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:hidden;overflow-wrap:anywhere}
-h1,h2,h3,p,dl,dd,figure{margin:0}
-h2{font:400 clamp(28px,5vw,38px)/1.3 var(--hand)}
-a{color:inherit;text-underline-offset:.25em}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/2 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:hidden;overflow-wrap:anywhere}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-weight:500}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.5;letter-spacing:.12em}
+a{color:inherit;text-underline-offset:.3em}
 :focus-visible{outline:3px solid #1c6dd0;outline-offset:3px}
-.board :focus-visible{outline-color:var(--yellow)}
 
-/* 黒板 */
-.board{color:var(--chalk);background:radial-gradient(60% 40% at 25% 30%,#ffffff12,transparent),radial-gradient(50% 30% at 75% 65%,#ffffff0f,transparent),var(--board)}
-.hero-in{max-width:1080px;margin:auto;padding:clamp(28px,5vw,56px) 20px 0;display:grid;grid-template-columns:1fr auto;gap:0 24px}
-.school{font:400 clamp(17px,2.6vw,24px)/1.5 var(--hand)}
+/* 表紙 */
+header :focus-visible{outline-color:#3b2327}
+#gate :focus-visible{outline-color:#1c6dd0}
+header{position:relative;overflow:hidden;background:linear-gradient(165deg,#fbdfd9,#f3b5b0 48%,#dd7f84);padding:clamp(36px,6vw,64px) 16px clamp(36px,5vw,56px);text-align:center}
+.tl,.brt{position:absolute;width:clamp(230px,44vw,560px);overflow:visible}
+.tl{left:clamp(-90px,-4vw,-20px);top:clamp(-90px,-4vw,-20px)}
+.brt{right:clamp(-90px,-4vw,-20px);bottom:clamp(-90px,-4vw,-20px);transform:rotate(180deg)}
+.env{position:relative;width:min(560px,86vw);margin:auto;padding:0 5% 0;isolation:isolate}
+.back{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:48%;background:#b8525b;box-shadow:0 22px 34px #9c3d4666}
+.card{background:#fffefb;padding:clamp(30px,6vw,52px) 14px clamp(170px,40vw,262px);box-shadow:0 4px 14px #9c3d464d;outline:1px solid var(--line);outline-offset:-12px;animation:rise 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(150px);clip-path:inset(-20px -20px 150px)}to{clip-path:inset(-20px -20px 0)}}
+.script{font:400 clamp(34px,8vw,54px)/1.2 "Pinyon Script",cursive;color:var(--gold)}
+h1{font-size:clamp(50px,12vw,84px);line-height:1.35;letter-spacing:.16em;margin-right:-.16em}
 .school span{display:inline-block}
-h1{font:400 clamp(76px,19vw,176px)/1.12 var(--hand);letter-spacing:.02em;margin-left:-.04em}
-.lead{font:400 clamp(15px,4.3vw,30px)/1.5 var(--hand);color:var(--yellow)}
-.go{display:inline-block;margin-top:20px;padding:10px 26px;min-height:48px;background:var(--chalk);color:var(--board2);font-weight:700;text-decoration:none;border-radius:4px}
-.duty{writing-mode:vertical-rl;display:flex;gap:24px;font:400 clamp(20px,3vw,28px)/1.5 var(--hand);border-left:2px solid #f3f1e666;padding-left:12px;min-height:290px;justify-content:space-between;flex-direction:row}
-.duty p{white-space:nowrap}
-.duty p:last-child{align-self:flex-end}
-.duty small{font-size:.8em;color:var(--pink);margin-bottom:.6em}
-.chalk{grid-column:1/-1;width:100%;height:auto;margin-top:20px;display:block}
-.tray{height:30px;background:linear-gradient(#d3a06c,var(--wood) 35%,var(--wood2));display:flex;align-items:flex-start;gap:14px;padding:0 max(20px,calc(50vw - 520px))}
-.tray i{width:46px;height:9px;margin-top:-4px;border-radius:3px;background:var(--chalk)}
-.tray i:nth-child(2){width:32px;background:var(--pink)}.tray i:nth-child(3){width:38px;background:var(--yellow)}
-.tray b{margin:-17px 0 0 auto;width:92px;height:23px;border-radius:4px 4px 2px 2px;background:linear-gradient(#335fa0 62%,#e9e2cf 62%)}
+.when{font-size:clamp(23px,4.6vw,32px);line-height:1.5;margin-top:10px}
+.when::before{content:"";display:block;width:56px;height:1px;background:var(--line);margin:0 auto 14px}
+.pocket{position:absolute;left:0;bottom:0;width:100%;height:48%}
+.seal{position:absolute;left:50%;bottom:calc(24% - 30px);width:clamp(66px,14vw,92px);transform:translateX(-50%);filter:drop-shadow(0 3px 3px #2a030980)}
+.go{position:relative;display:inline-block;margin-top:34px;padding:10px 40px;background:#fffefb;color:var(--main);font-weight:600;text-decoration:none;letter-spacing:.08em}
 
-/* わら半紙のプリント */
-.paper-wrap{background:#c9c6b8;padding:clamp(28px,6vw,72px) 16px}
-.handout{max-width:820px;margin:auto;background:var(--paper);padding:clamp(28px,6vw,64px) clamp(20px,6vw,72px);box-shadow:0 2px 3px #0003,0 14px 30px #0002}
-.handout h2{text-align:center;margin-bottom:24px}
-#greeting p{margin-bottom:1em}
-.sign{text-align:right}
-h3{font:400 26px/1.4 var(--hand);margin-top:32px}
-dl{border-top:2px solid var(--ink);margin-top:10px}
-dl div{display:grid;grid-template-columns:5.5em 1fr;border-bottom:1px solid #2b2f2d80;padding:14px 0}
-dt{font-weight:700}
-#map{display:inline-block;padding:8px 0;font-weight:700}
+/* パスワード画面。封筒が閉じていて、正解するとカードが出てくる */
+.locked main,.locked footer,.locked .card,.locked .go,body:not(.locked) .flap{display:none}
+.locked header{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.locked .env{width:min(430px,76vw);margin:0 auto;aspect-ratio:600/370}
+.locked .back,.locked .pocket{height:100%}
+.flap{position:absolute;left:0;top:0;width:100%;height:62%}
+.locked .seal{bottom:auto;top:58%;transform:translate(-50%,-50%)}
+#gate{position:relative;width:min(430px,100%);margin:30px auto 0;background:#fffefb;padding:26px 24px 28px;box-shadow:0 4px 14px #9c3d464d}
+.gate-t{font-size:27px;line-height:1.5;letter-spacing:.1em;margin-bottom:10px}
+#gate label{font-weight:600}
+#gate .hint{line-height:1.7;margin:4px 0 12px}
+#pass{text-align:center;font-size:20px}
+#card:focus{outline:1px solid var(--line);outline-offset:-12px}
 
-/* フィルム */
-.film{background:#1d1714;padding:26px 0}
-.strip{--holes:repeating-linear-gradient(90deg,transparent 0 9px,#d9d2c4 9px 21px,transparent 21px 30px);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%}
-figure{flex:1 0 min(78vw,360px);scroll-snap-align:center;background:var(--holes) 0 8px/30px 12px repeat-x,var(--holes) 0 calc(100% - 8px)/30px 12px repeat-x,#2b211c;padding:30px 0}
-figure svg,figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-figcaption{color:#efd9b0;font:400 18px/1.4 var(--hand);padding:8px 14px 0}
+/* ご案内 */
+.letter{max-width:720px;margin:auto;padding:clamp(56px,9vw,104px) 22px;text-align:center}
+.sprig{display:block;width:230px;margin:0 auto 18px}
+#greeting{margin:26px 0 20px}
+#greeting p{margin-bottom:1.1em;text-wrap:balance;word-break:auto-phrase}
 
-.count{text-align:center;padding:clamp(32px,6vw,64px) 16px;border-bottom:16px solid var(--wood)}
-.count p{font:400 clamp(24px,5vw,40px)/1.3 var(--hand)}
-.count b{font-weight:400;font-size:2.8em;line-height:1;color:var(--yellow);margin:0 .15em;vertical-align:-.12em}
+.guest{margin-top:34px;padding:20px 16px;border-block:1px solid var(--line)}
+.guest strong{display:block;font-weight:600;font-size:clamp(20px,3.4vw,25px);line-height:1.6;color:var(--main)}
 
-/* 出席簿 */
-.desk{background:repeating-linear-gradient(2deg,#0000 0 22px,#7a4a2818 22px 24px,#0000 24px 41px,#fff1 41px 42px),#c8955f;padding:clamp(28px,6vw,72px) 16px}
-.register{max-width:760px;margin:auto;background:#fbfaf5;border-left:clamp(12px,3vw,26px) solid #26324a;padding:clamp(26px,5vw,52px) clamp(18px,5vw,52px);box-shadow:0 3px 4px #0003,0 18px 34px #0003}
-.note{background:#fbe9a6;padding:10px 14px;margin:14px 0}
+/* 参加人数 */
+.now{background:linear-gradient(#fff,#fdebe7);text-align:center;padding:clamp(40px,6vw,68px) 22px}
+.num{font-size:26px;line-height:1.3;color:var(--main);margin:6px 0 8px}
+.num b{font-weight:500;font-size:clamp(84px,16vw,136px);line-height:1.1;margin-right:.08em;font-variant-numeric:lining-nums}
+
+/* 開催概要 */
+.info{background:linear-gradient(#fdebe7,#f3b5b0);text-align:center;padding:clamp(52px,8vw,96px) 22px}
+dl{max-width:980px;margin:34px auto 0}
+.info dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.info dl div{padding:26px 16px;border-top:1px solid #b0343f59}
+.info dt{font-weight:600;color:#8a2431;letter-spacing:.1em}
+.info dd{font-size:clamp(20px,3vw,25px);line-height:1.7}
+.info small{display:block;font-size:17px}
+#count b{font-weight:500;font-size:30px;line-height:1;margin:0 .25em;color:#8a2431}
+#map{display:inline-block;font-size:17px;padding:8px}
+
+.info .wide{grid-column:1/-1}
+
+/* 出欠フォーム */
+#rsvp{background:linear-gradient(#f3b5b0,#fdeeeb);padding:clamp(40px,7vw,88px) 16px}
+.sheet{max-width:760px;margin:auto;background:#fffefb;padding:clamp(34px,6vw,64px) clamp(24px,7vw,72px);outline:1px solid var(--line);outline-offset:-10px}
+.sheet h2{text-align:center;margin-bottom:12px}
+.note{background:#f1ead9;padding:10px 14px;margin:14px 0}
 form{margin-top:24px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 20px}
 .f{border:0;padding:0;margin:0 0 24px}
@@ -73,14 +95,36 @@ textarea{resize:vertical;display:block}
 .marks :checked+span{color:var(--red);border-color:var(--red);transform:rotate(-8deg);transition:transform .15s}
 .marks :focus-visible+span{outline:3px solid #1c6dd0}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-button{font:inherit;font-weight:700;font-size:19px;width:100%;min-height:60px;margin-top:16px;border:0;border-radius:4px;background:var(--board);color:#fff;cursor:pointer}
-button:hover{background:var(--board2)}button:disabled{background:#68736e;cursor:wait}
-.sub{background:none;color:var(--board);border:2px solid var(--board)}.sub:hover{background:#24473b14}
+button{font:inherit;font-weight:700;font-size:19px;width:100%;min-height:60px;margin-top:16px;border:0;border-radius:4px;background:var(--main);color:#fff;cursor:pointer}
+button:hover{background:#94252f}button:disabled{background:#68736e;cursor:wait}
+.sub{background:none;color:var(--main);border:2px solid var(--main)}.sub:hover{background:#b0343f10}
 .fail{background:#fbe3df;color:#7d1f1a;padding:12px 16px;margin:16px 0 0;font-weight:700}
 #done{position:relative}#done:focus{outline:0}
 .stamp{float:right;display:grid;place-items:center;width:96px;height:96px;border:4px solid var(--red);border-radius:50%;color:var(--red);font-weight:700;font-size:24px;transform:rotate(-10deg);margin:0 0 10px 12px}
 #summary{clear:both;margin-top:20px}#summary dd{white-space:pre-wrap}
 
-footer{text-align:center;padding:48px 16px 56px}
-@media(max-width:480px){.duty{min-height:250px}.hero-in{column-gap:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+input,select,textarea,.marks{border-color:#927b7c;border-radius:0}.marks label+label{border-color:#927b7c}
+input,select,textarea,.f,.note,button{font-weight:500}
+.marks :checked+span{color:#fff;background:var(--main);border-color:var(--main);transform:none}
+button{background:linear-gradient(100deg,#c4505a,#a92f3b);border-radius:0;letter-spacing:.08em}
+#summary{border-top:1px solid var(--line)}
+#summary div{display:grid;grid-template-columns:5.5em 1fr;border-bottom:1px solid #c9ad7480;padding:12px 0}
+.stamp{border-width:2px;color:var(--gold);border-color:var(--gold);font-weight:500;transform:none}
+.sub{background:none}
+button:disabled{background:#6f6062}
+footer{background:linear-gradient(#fdeeeb,#fff);text-align:center;padding:clamp(48px,7vw,80px) 16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* LINEと電話 */
+.btn{display:inline-block;min-height:52px;padding:9px 28px;background:#067a3b;color:#fff;font-weight:600;text-decoration:none}
+.tel{background:#fffefb;color:var(--main);border:1px solid var(--main)}
+.ways{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
+.line{clear:both;margin-top:22px;padding:22px 18px;background:#fdeeeb;text-align:center}
+.line h3,.line p:not(.copy){text-wrap:balance;word-break:auto-phrase}
+.line h3{margin:0 0 8px;font-weight:600;font-size:21px;line-height:1.5}
+.copy{display:flex;align-items:center;gap:10px;margin:14px 0;padding:8px 8px 8px 14px;background:#fff;border:1px solid var(--line);text-align:left}
+.copy span{flex:1;user-select:all;-webkit-user-select:all}
+.copy button{width:auto;min-height:44px;margin:0;padding:0 14px;font-size:16px;flex:none}
+.line p+p{margin-top:10px}
+.bank{padding:12px;background:#fff;border:1px solid var(--line);font-size:19px;line-height:1.8;white-space:pre-line;user-select:text}
