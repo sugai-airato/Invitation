@@ -25,6 +25,7 @@ const SETTINGS = [
   ["幹事の表示名", "organizer", ""],
   ["LINE ID", "lineId", "幹事のLINE ID。LINEアプリで作った友だち追加のURLでもよい"],
   ["電話番号", "phone", "載せない場合は空にする"],
+  ["メールアドレス", "mail", "問い合わせ用。載せない場合は空にする"],
   ["問い合わせ方法", "contactText", ""],
   ["問い合わせのURL", "contactUrl", "任意"],
 ];

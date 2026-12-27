@@ -57,7 +57,8 @@
   const line = !C.lineId ? "" : C.lineId.startsWith("https://line.me/") ? C.lineId : "https://line.me/ti/p/~" + encodeURIComponent(C.lineId);
   if (line) document.querySelectorAll("[data-line]").forEach((a) => { a.href = line; a.hidden = false; });
   if ($("tel") && C.phone) { $("tel").href = "tel:" + C.phone.replace(/[^\d+]/g, ""); $("tel").textContent = "電話 " + C.phone; $("tel").hidden = false; }
-  if ($("tel") && (line || C.phone) && !C.contactText) $("contact").hidden = true;
+  if ($("mail") && C.mail) { $("mail").href = "mailto:" + C.mail; $("mail").textContent = C.mail; $("mail").hidden = false; }
+  if ($("tel") && (line || C.phone || C.mail) && !C.contactText) $("contact").hidden = true;
   if ($("noAfter")) $("noAfter").hidden = Boolean(C.afterParty);
   $("after").hidden = $("after").disabled = !C.afterParty;
   $("demo").hidden = Boolean(C.endpoint);
@@ -71,7 +72,7 @@
   }
 
   const fail = (msg) => { $("fail").textContent = msg; $("fail").hidden = !msg; };
-  const contact = () => `幹事(${C.organizer || "〇〇"})までお問い合わせください。${C.contactText ? "連絡方法: " + C.contactText : C.phone ? "電話: " + C.phone : ""}`;
+  const contact = () => `幹事(${C.organizer || "〇〇"})までお問い合わせください。${C.contactText ? "連絡方法: " + C.contactText : C.mail ? "メール: " + C.mail : C.phone ? "電話: " + C.phone : ""}`;
   const lock = () => { $("send").disabled = true; $("send").textContent = "回答は締め切りました"; fail("回答の受付は終了しました。" + contact()); };
   if (closed()) lock();
 
