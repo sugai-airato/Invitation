@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>同窓会のご案内</title>
+<meta name="claude:search" content="同窓会の案内状と出欠フォームを兼ねたページの見本。日時や会場を確認し、出席・欠席・未定を選んで回答する。黒板、わら半紙のプリント、フィルム写真、出席簿をモチーフにした懐かしいデザイン。招待状、RSVP。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24473b">
+<meta name="description" content="ひさしぶりに、集まりませんか。出欠はこのページから回答できます。">
+<!-- LINEなどでURLを送ったときの表示。config.jsの値は反映されないため、変更はここで行う -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="同窓会のご案内">
+<meta property="og:description" content="ひさしぶりに、集まりませんか。出欠はこのページから回答できます。">
+<meta property="og:url" content="https://sugai-airato.github.io/Invitation/">
+<meta property="og:image" content="https://sugai-airato.github.io/Invitation/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="board hero">
+  <div class="hero-in">
+    <div class="title">
+      <p class="school"><span data-t="schoolName">〇〇学校</span> <span data-t="graduation">〇〇年度卒業</span></p>
+      <h1>同窓会</h1>
+      <p class="lead">ひさしぶりに、集まりませんか。</p>
+      <a class="go" href="#rsvp">出欠を回答する</a>
+    </div>
+    <div class="duty">
+      <p data-t="date">〇月〇日(〇)</p>
+      <p><small>日直</small><span data-t="organizer">〇〇</span></p>
+    </div>
+    <svg class="chalk" viewBox="0 0 900 270" aria-hidden="true">
+      <defs><filter id="rough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.5" result="g"/><feComposite in="d" in2="g" operator="in"/></filter>
+      <g id="flower"><path id="petal" d="M0-3C-10-11-9-22-3-25L0-21 3-25C9-22 10-11 0-3Z"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g></defs>
+      <g filter="url(#rough)" fill="none" stroke="#f3f1e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 246Q240 238 470 246T892 243"/>
+        <path d="M235 243V122H660V243M222 122H673M392 122V62L448 26 504 62V122M448 26V4M448 5L478 13 448 21"/>
+        <circle cx="448" cy="78" r="20"/><path d="M448 66V78L457 83"/>
+        <path d="M418 243V190H478V243M448 190V243M404 190H492"/>
+        <path d="M258 142H288V166H258ZM304 142H334V166H304ZM350 142H380V166H350ZM258 188H288V212H258ZM304 188H334V212H304ZM350 188H380V212H350ZM516 142H546V166H516ZM562 142H592V166H562ZM608 142H638V166H608ZM516 188H546V212H516ZM562 188H592V212H562ZM608 188H638V212H608Z"/>
+        <path d="M108 243C116 205 112 180 104 150M110 195Q132 180 142 158M108 180Q84 170 76 148M786 243C778 205 782 180 790 150M784 195Q762 180 752 158M786 180Q812 170 820 148"/>
+        <g stroke="#f4b6c0" stroke-width="3"><use href="#flower" x="104" y="118"/><use href="#flower" x="58" y="128"/><use href="#flower" x="152" y="130"/><use href="#flower" x="82" y="76"/><use href="#flower" x="134" y="82"/><use href="#flower" x="790" y="118"/><use href="#flower" x="838" y="128"/><use href="#flower" x="742" y="130"/><use href="#flower" x="768" y="78"/><use href="#flower" x="820" y="80"/><path d="M188 190l8 5M205 226l9-3M700 196l-8 6M714 224l8 3M182 92l6 6"/></g>
+        <g stroke="#f2d873"><circle cx="596" cy="54" r="19"/><path d="M596 22V12M596 96V86M564 54H554M638 54H628M573 31L566 24M619 77L626 84M619 31L626 24M573 77L566 84"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="tray" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+</header>
+
+<main>
+<section class="paper-wrap">
+  <article class="handout">
+    <h2>同窓生のみなさんへ</h2>
+    <div id="greeting"></div>
+    <p class="sign">幹事 <span data-t="organizer">〇〇</span></p>
+    <h3>開催のご案内</h3>
+    <dl>
+      <div><dt>日時</dt><dd data-t="datetime">〇〇年〇月〇日(〇) 〇時〇分から</dd></div>
+      <div><dt>会場</dt><dd><strong data-t="venueName">〇〇</strong><br><span data-t="venueAddress">住所 〇〇</span><br><a id="map" target="_blank" rel="noopener" hidden>地図を見る</a></dd></div>
+      <div><dt>会費</dt><dd><span data-t="fee">〇〇円</span><br><span data-t="payment">支払い方法 〇〇</span></dd></div>
+      <div><dt>回答締切</dt><dd data-t="deadlineText">〇月〇日(〇)まで</dd></div>
+    </dl>
+  </article>
+</section>
+
+<section class="film" aria-label="思い出の風景">
+  <div class="strip" tabindex="0" role="group" aria-label="イラスト3枚。横にスクロールできます">
+    <figure>
+      <svg viewBox="0 0 360 240" role="img" aria-label="夕日が差す放課後の教室"><defs><linearGradient id="s1" x2="0" y2="1"><stop stop-color="#e98a5b"/><stop offset="1" stop-color="#f7cf87"/></linearGradient></defs><path fill="#6d4636" d="M0 0H360V240H0z"/><path fill="url(#s1)" d="M24 22H336V142H24z"/><circle cx="246" cy="96" r="25" fill="#fff0c2"/><path fill="#a65a49" d="M24 142V118Q80 98 130 114T230 116 336 104V142z"/><path fill="none" stroke="#4b2e27" stroke-width="7" d="M24 22H336V142H24zM128 22V142M232 22V142"/><path fill="#f1c98d" d="M24 22H62Q70 86 44 142H24z"/><path fill="#d9a56c" d="M42 22H52Q58 86 38 142H30Q50 80 42 22z"/><path fill="#8c5940" d="M0 158H360V240H0z"/><path fill="#d98d57" opacity=".65" d="M130 158H225L160 240H20zM236 158H330L300 240H180z"/><g id="dk"><path fill="#d9a066" d="M52 172H132L140 184H44z"/><path fill="#8a5434" d="M44 184H140V198H44z"/><path stroke="#3d2822" stroke-width="5" d="M52 198V240M132 198V240"/></g><use href="#dk" x="176"/></svg>
+      <figcaption>放課後の教室</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 360 240" role="img" aria-label="上ばきが並ぶ昇降口のくつ箱"><path fill="#c9b48c" d="M0 0H360V240H0z"/><path fill="#8b6642" d="M22 14H338V210H22z"/><path fill="#4f3a2a" d="M32 24H102V78H32zM110 24H178V78H110zM186 24H254V78H186zM262 24H328V78H262zM32 88H102V142H32zM110 88H178V142H110zM186 88H254V142H186zM262 88H328V142H262zM32 152H102V204H32zM110 152H178V204H110zM186 152H254V204H186zM262 152H328V204H262z"/><g id="sh"><path fill="#f4f0e2" d="M42 78V56Q50 50 56 57 66 66 88 66 95 68 94 78z"/><path fill="#c9534a" d="M70 65Q80 66 88 66 95 68 94 76H72z"/><path fill="#c4bda8" d="M42 74H94V78H42z"/></g><use href="#sh" x="154"/><use href="#sh" x="78" y="64"/><use href="#sh" x="231" y="64"/><use href="#sh" y="126"/><use href="#sh" x="154" y="126"/><path fill="#fff1c4" opacity=".28" d="M210 0H310L170 240H50z"/><path fill="#7c8a80" d="M0 210H360V240H0z"/></svg>
+      <figcaption>朝の昇降口</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 360 240" role="img" aria-label="川沿いの帰り道と自転車"><defs><linearGradient id="s3" x2="0" y2="1"><stop stop-color="#6fa3ad"/><stop offset="1" stop-color="#f6d9a3"/></linearGradient></defs><path fill="url(#s3)" d="M0 0H360V240H0z"/><path fill="#fff6dd" d="M40 62Q46 40 68 46 80 26 104 40 128 36 130 62zM228 40Q236 24 254 30 274 18 288 40z"/><path fill="#7b9a8b" d="M0 136Q70 100 140 128T280 118 360 126V160H0z"/><path fill="#a9cdca" d="M0 150H360V178H0z"/><path fill="#5f7c4a" d="M0 176Q180 160 360 180V240H0z"/><path fill="#d8bd8c" d="M0 214Q180 196 360 216V240H0z"/><path stroke="#54493f" stroke-width="5" d="M306 40V206M284 56H328M288 70H324"/><path fill="none" stroke="#54493f" stroke-width="1.5" d="M0 74Q160 94 284 56M0 90Q160 108 288 70M328 56L360 50"/><g fill="none" stroke="#2f3a3a" stroke-width="4"><circle cx="122" cy="188" r="23"/><circle cx="192" cy="188" r="23"/><path stroke="#b8443c" d="M122 188L142 158H180L160 188H122M142 158L160 188M138 150L142 158M180 158L192 188M180 158L176 144"/><path d="M129 149H147M176 144H190"/></g></svg>
+      <figcaption>いつもの帰り道</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="board count" aria-live="off">
+  <p id="count">しめきりまで あと<b>〇</b>日</p>
+</section>
+
+<section class="desk" id="rsvp">
+  <div class="register">
+    <div id="formView">
+      <h2>出欠の回答</h2>
+      <p id="demo" class="note" hidden>これは見本です。送信ボタンを押しても、回答はどこにも送られません。</p>
+      <p>変更時は再送信してください。最新の回答を有効とします。</p>
+      <form id="form" novalidate>
+        <div class="row">
+          <div class="f"><label for="name">氏名 <em>必須</em></label><input id="name" name="name" autocomplete="name" maxlength="50" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+          <div class="f"><label for="maiden">旧姓 <i>任意</i></label><input id="maiden" name="maiden" maxlength="50"></div>
+        </div>
+        <div class="f"><label for="klass">クラス <em>必須</em></label><select id="klass" name="klass" required aria-describedby="e-klass"><option value="">選んでください</option></select><p class="err" id="e-klass"></p></div>
+        <fieldset class="f" aria-describedby="e-attend"><legend>出欠 <em>必須</em></legend>
+          <div class="marks">
+            <label><input type="radio" id="a1" name="attend" value="出席" required><span>出席</span></label>
+            <label><input type="radio" id="a2" name="attend" value="欠席"><span>欠席</span></label>
+            <label><input type="radio" id="a3" name="attend" value="未定"><span>未定</span></label>
+          </div><p class="err" id="e-attend"></p></fieldset>
+        <fieldset class="f" id="after" aria-describedby="e-after" hidden disabled><legend>二次会 <em>必須</em></legend>
+          <div class="marks">
+            <label><input type="radio" id="b1" name="after" value="参加" required><span>参加</span></label>
+            <label><input type="radio" id="b2" name="after" value="不参加"><span>不参加</span></label>
+            <label><input type="radio" id="b3" name="after" value="未定"><span>未定</span></label>
+          </div><p class="err" id="e-after"></p></fieldset>
+        <div class="f"><label for="email">メールアドレス <i>任意</i></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="h-email e-email"><p class="hint" id="h-email">入力すると、回答の控えがメールで届きます。</p><p class="err" id="e-email"></p></div>
+        <div class="f"><label for="message">近況・メッセージ <i>任意</i></label><textarea id="message" name="message" rows="4" maxlength="500"></textarea></div>
+        <div class="trap" aria-hidden="true"><label for="website">この欄は空のままにしてください</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="hint">回答は、同窓会の連絡と準備のためだけに使います。</p>
+        <p id="fail" class="fail" role="alert" hidden></p>
+        <button id="send">回答を送る</button>
+      </form>
+    </div>
+    <div id="done" tabindex="-1" hidden>
+      <p class="stamp" id="stamp" aria-hidden="true"></p>
+      <h2 id="doneTitle">回答を受け付けました</h2>
+      <p id="doneText"></p>
+      <dl id="summary"></dl>
+      <button id="again" type="button" class="sub">回答を変更する</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="board">
+  <h2>お問い合わせ</h2>
+  <p>幹事 <span data-t="organizer">〇〇</span></p>
+  <p><a id="contact" data-t="contactText">連絡方法 〇〇</a></p>
+</footer>
+<noscript><p class="fail">出欠の回答にはJavaScriptが必要です。ブラウザの設定をご確認ください。</p></noscript>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
