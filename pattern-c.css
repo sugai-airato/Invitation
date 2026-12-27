@@ -1,5 +1,5 @@
-/* パターンC: 結婚式の招待状風。紺の封筒、白いカード、アネモネとユーカリ */
-:root{color-scheme:light;--navy:#22304a;--ink:#26314a;--gold:#86662f;--line:#c9ad74;--red:#a33a35}
+/* パターンC: 結婚式の招待状風。学年のジャージの赤を基調に、白いカードとアネモネ、金色の葉 */
+:root{color-scheme:light;--main:#9a1628;--ink:#3b2327;--gold:#86662f;--line:#c9ad74;--red:#b3261e}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -11,13 +11,15 @@ a{color:inherit;text-underline-offset:.3em}
 :focus-visible{outline:3px solid #1c6dd0;outline-offset:3px}
 
 /* 表紙 */
-header{position:relative;overflow:hidden;background:#d5dbe0;padding:clamp(36px,6vw,64px) 16px clamp(36px,5vw,56px);text-align:center}
+header :focus-visible{outline-color:#fff}
+#gate :focus-visible{outline-color:#1c6dd0}
+header{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,#c4263b,#a8182b);padding:clamp(36px,6vw,64px) 16px clamp(36px,5vw,56px);text-align:center}
 .tl,.brt{position:absolute;width:clamp(230px,44vw,560px);overflow:visible}
 .tl{left:clamp(-90px,-4vw,-20px);top:clamp(-90px,-4vw,-20px)}
 .brt{right:clamp(-90px,-4vw,-20px);bottom:clamp(-90px,-4vw,-20px);transform:rotate(180deg)}
 .env{position:relative;width:min(560px,86vw);margin:auto;padding:0 5% 0;isolation:isolate}
-.back{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:48%;background:#1b2740;box-shadow:0 22px 34px #22304a55}
-.card{background:#fffefb;padding:clamp(30px,6vw,52px) 14px clamp(170px,40vw,262px);box-shadow:0 4px 14px #22304a40;outline:1px solid var(--line);outline-offset:-12px;animation:rise 1.8s cubic-bezier(.2,.7,.2,1) both}
+.back{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:48%;background:#560916;box-shadow:0 22px 34px #3a040d80}
+.card{background:#fffefb;padding:clamp(30px,6vw,52px) 14px clamp(170px,40vw,262px);box-shadow:0 4px 14px #3a040d55;outline:1px solid var(--line);outline-offset:-12px;animation:rise 1.8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{transform:translateY(150px);clip-path:inset(-20px -20px 150px)}to{clip-path:inset(-20px -20px 0)}}
 .script{font:400 clamp(34px,8vw,54px)/1.2 "Pinyon Script",cursive;color:var(--gold)}
 h1{font-size:clamp(50px,12vw,84px);line-height:1.35;letter-spacing:.16em;margin-right:-.16em}
@@ -25,8 +27,8 @@ h1{font-size:clamp(50px,12vw,84px);line-height:1.35;letter-spacing:.16em;margin-
 .when{font-size:clamp(23px,4.6vw,32px);line-height:1.5;margin-top:10px}
 .when::before{content:"";display:block;width:56px;height:1px;background:var(--line);margin:0 auto 14px}
 .pocket{position:absolute;left:0;bottom:0;width:100%;height:48%}
-.seal{position:absolute;left:50%;bottom:calc(24% - 30px);width:clamp(66px,14vw,92px);transform:translateX(-50%);filter:drop-shadow(0 3px 3px #0b142a80)}
-.go{position:relative;display:inline-block;margin-top:34px;padding:10px 40px;background:var(--navy);color:#fff;text-decoration:none;letter-spacing:.08em}
+.seal{position:absolute;left:50%;bottom:calc(24% - 30px);width:clamp(66px,14vw,92px);transform:translateX(-50%);filter:drop-shadow(0 3px 3px #2a030980)}
+.go{position:relative;display:inline-block;margin-top:34px;padding:10px 40px;background:#fffefb;color:var(--main);font-weight:600;text-decoration:none;letter-spacing:.08em}
 
 /* パスワード画面。封筒が閉じていて、正解するとカードが出てくる */
 .locked main,.locked footer,.locked .card,.locked .go,body:not(.locked) .flap{display:none}
@@ -35,7 +37,7 @@ h1{font-size:clamp(50px,12vw,84px);line-height:1.35;letter-spacing:.16em;margin-
 .locked .back,.locked .pocket{height:100%}
 .flap{position:absolute;left:0;top:0;width:100%;height:62%}
 .locked .seal{bottom:auto;top:58%;transform:translate(-50%,-50%)}
-#gate{position:relative;width:min(430px,100%);margin:30px auto 0;background:#fffefb;padding:26px 24px 28px;box-shadow:0 4px 14px #22304a30}
+#gate{position:relative;width:min(430px,100%);margin:30px auto 0;background:#fffefb;padding:26px 24px 28px;box-shadow:0 4px 14px #3a040d55}
 .gate-t{font-size:27px;line-height:1.5;letter-spacing:.1em;margin-bottom:10px}
 #gate label{font-weight:600}
 #gate .hint{line-height:1.7;margin:4px 0 12px}
@@ -48,8 +50,16 @@ h1{font-size:clamp(50px,12vw,84px);line-height:1.35;letter-spacing:.16em;margin-
 #greeting{margin:26px 0 20px}
 #greeting p{margin-bottom:1.1em;text-wrap:balance;word-break:auto-phrase}
 
+.guest{margin-top:34px;padding:20px 16px;border-block:1px solid var(--line)}
+.guest strong{display:block;font-weight:600;font-size:clamp(20px,3.4vw,25px);line-height:1.6;color:var(--main)}
+
+/* 参加人数 */
+.now{background:#f7eae7;text-align:center;padding:clamp(40px,6vw,68px) 22px}
+.num{font-size:26px;line-height:1.3;color:var(--main);margin:6px 0 8px}
+.num b{font-weight:500;font-size:clamp(84px,16vw,136px);line-height:1.1;margin-right:.08em;font-variant-numeric:lining-nums}
+
 /* 開催概要 */
-.info{background:var(--navy);color:#fff;text-align:center;padding:clamp(52px,8vw,96px) 22px}
+.info{background:var(--main);color:#fff;text-align:center;padding:clamp(52px,8vw,96px) 22px}
 dl{max-width:980px;margin:34px auto 0}
 .info dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .info dl div{padding:26px 16px;border-top:1px solid #c9ad7480}
@@ -60,7 +70,7 @@ dl{max-width:980px;margin:34px auto 0}
 #map{display:inline-block;font-size:17px;padding:8px}
 
 /* 出欠フォーム */
-#rsvp{background:#e6eae8;padding:clamp(40px,7vw,88px) 16px}
+#rsvp{background:#f7eae7;padding:clamp(40px,7vw,88px) 16px}
 .sheet{max-width:760px;margin:auto;background:#fffefb;padding:clamp(34px,6vw,64px) clamp(24px,7vw,72px);outline:1px solid var(--line);outline-offset:-10px}
 .sheet h2{text-align:center;margin-bottom:12px}
 .note{background:#f1ead9;padding:10px 14px;margin:14px 0}
@@ -83,18 +93,18 @@ textarea{resize:vertical;display:block}
 .marks :checked+span{color:var(--red);border-color:var(--red);transform:rotate(-8deg);transition:transform .15s}
 .marks :focus-visible+span{outline:3px solid #1c6dd0}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-button{font:inherit;font-weight:700;font-size:19px;width:100%;min-height:60px;margin-top:16px;border:0;border-radius:4px;background:var(--navy);color:#fff;cursor:pointer}
-button:hover{background:#15203a}button:disabled{background:#68736e;cursor:wait}
-.sub{background:none;color:var(--navy);border:2px solid var(--navy)}.sub:hover{background:#22304a10}
+button{font:inherit;font-weight:700;font-size:19px;width:100%;min-height:60px;margin-top:16px;border:0;border-radius:4px;background:var(--main);color:#fff;cursor:pointer}
+button:hover{background:#7a0f1e}button:disabled{background:#68736e;cursor:wait}
+.sub{background:none;color:var(--main);border:2px solid var(--main)}.sub:hover{background:#9a162810}
 .fail{background:#fbe3df;color:#7d1f1a;padding:12px 16px;margin:16px 0 0;font-weight:700}
 #done{position:relative}#done:focus{outline:0}
 .stamp{float:right;display:grid;place-items:center;width:96px;height:96px;border:4px solid var(--red);border-radius:50%;color:var(--red);font-weight:700;font-size:24px;transform:rotate(-10deg);margin:0 0 10px 12px}
 #summary{clear:both;margin-top:20px}#summary dd{white-space:pre-wrap}
 
 
-input,select,textarea,.marks{border-color:#7b8496;border-radius:0}.marks label+label{border-color:#7b8496}
+input,select,textarea,.marks{border-color:#927b7c;border-radius:0}.marks label+label{border-color:#927b7c}
 input,select,textarea,.f,.note,button{font-weight:500}
-.marks :checked+span{color:#fff;background:var(--navy);border-color:var(--navy);transform:none}
+.marks :checked+span{color:#fff;background:var(--main);border-color:var(--main);transform:none}
 button{border-radius:0;letter-spacing:.08em}
 #summary{border-top:1px solid var(--line)}
 #summary div{display:grid;grid-template-columns:5.5em 1fr;border-bottom:1px solid #c9ad7480;padding:12px 0}

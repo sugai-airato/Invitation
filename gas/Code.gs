@@ -13,7 +13,7 @@ const SETTINGS = [
   ["パスワード", "passwords", "ひらがな。複数ある場合は「、」で区切る。どれか1つが合えば開く"],
   ["学校名", "schoolName", ""],
   ["卒業年度", "graduation", "例: 平成〇年度卒業"],
-  ["開始日時", "startsAt", "例: 2027-05-01T17:00"],
+  ["開始日時", "startsAt", "例: 2027-05-01T17:00 未定の間は「2027年12月〇日」のような書き方でもよい"],
   ["回答締切日", "deadline", "例: 2027-04-10 (その日の23:59まで受付)"],
   ["会場名", "venueName", ""],
   ["会場の住所", "venueAddress", ""],
@@ -29,6 +29,7 @@ const SETTINGS = [
 const HEADERS = ["受信日時", "氏名", "旧姓", "クラス", "出欠", "二次会", "メール", "メッセージ"];
 const MAX_MISSES = 40;     // この回数を間違えられたら、しばらく全員の入力を止める
 const MISS_WINDOW = 600;   // 秒
+const COUNT_CACHE = 15;    // 参加人数を数え直す間隔(秒)
 
 function setup() {
   const book = SpreadsheetApp.getActive();
@@ -37,7 +38,7 @@ function setup() {
   if (!props.getProperty("SECRET")) props.setProperty("SECRET", Utilities.getUuid() + Utilities.getUuid());
   if (!book.getSheetByName("設定")) {
     const s = book.insertSheet("設定");
-    const rows = [["項目", "内容", "書き方"]].concat(SETTINGS.map((r) => [r[0], r[1] === "classes" ? "1組、2組、3組、4組" : "", r[2]]));
+    const rows = [["項目", "内容", "書き方"]].concat(SETTINGS.map((r) => [r[0], r[1] === "classes" ? "A組、B組、C組、D組" : "", r[2]]));
     // 日付などが自動変換されないよう、すべて文字列として扱う
     s.getRange(1, 1, rows.length, 3).setNumberFormat("@").setValues(rows);
     s.setFrozenRows(1);
@@ -56,6 +57,7 @@ function doPost(e) {
     const conf = readSettings_();
     if (data.action === "open") result = open_(data, conf);
     else if (data.action === "reply") result = reply_(data, conf);
+    else if (data.action === "count") result = data.token === token_(conf) ? { ok: true, count: count_() } : { ok: false, error: "token" };
     else result = { ok: false, error: "input" };
   } catch (err) {
     console.error(err);
@@ -110,7 +112,26 @@ function open_(data, conf) {
   }
   const event = Object.assign({}, conf);
   delete event.passwords;
-  return { ok: true, token: token_(conf), event: event };
+  return { ok: true, token: token_(conf), event: event, count: count_() };
+}
+
+// 「出席」の人数だけを返す(名前は返さない)。同じ人の回答は最後の1件を数える
+function count_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get("count");
+  if (hit !== null) return Number(hit);
+  const s = book_().getSheetByName("回答");
+  const last = s.getLastRow();
+  const latest = {};
+  if (last > 1) {
+    s.getRange(2, 2, last - 1, 4).getDisplayValues().forEach((r) => {
+      const key = r.slice(0, 3).map((x) => x.normalize("NFKC").replace(/\s/g, "")).join("|");
+      if (r[0]) latest[key] = r[3];
+    });
+  }
+  const n = Object.keys(latest).filter((k) => latest[k] === "出席").length;
+  cache.put("count", String(n), COUNT_CACHE);
+  return n;
 }
 
 function reply_(data, conf) {
@@ -138,8 +159,9 @@ function reply_(data, conf) {
     s.getRange(n, 2, 1, row.length).setNumberFormat("@").setValues([row]);
     s.getRange(n, 1).setNumberFormat("yyyy/mm/dd hh:mm:ss").setValue(new Date());
     SpreadsheetApp.flush();
+    CacheService.getScriptCache().remove("count");
   });
-  return { ok: true };
+  return { ok: true, count: count_() };
 }
 
 function withLock_(fn) {

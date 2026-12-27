@@ -16,6 +16,17 @@
     } finally { clearTimeout(timer); }
   };
 
+  // 参加人数。表示中のページだけが30秒ごとに取りに行く
+  let shown = 0;
+  const people = (n) => { if ($("people") && Number.isInteger(n)) { shown = n; $("people").textContent = n; } };
+  const watch = () => {
+    if (!$("people")) return;
+    if (!C.endpoint) { people(C.sampleCount); $("peopleNote").textContent = "見本の数字です。本番では「出席」と回答した同窓生の人数が、自動で更新されます。"; return; }
+    const update = () => { if (!document.hidden) call({ action: "count", token }).then((j) => people(j.count), () => {}); };
+    setInterval(update, 30000);
+    document.addEventListener("visibilitychange", update);
+  };
+
   // ページ本体。開催情報がそろってから1回だけ呼ぶ
   const run = () => {
   const form = $("form");
@@ -32,8 +43,9 @@
   // 設定値を表示する。空の項目はHTMLに書いた「〇〇」のまま残す
   const text = {
     ...C,
-    date: start && fmt(start, MD),
-    datetime: start && `${fmt(start, { year: "numeric", ...MD })} ${fmt(start, { hour: "numeric", minute: "2-digit" })}から`,
+    // 日付として読めない書き方(例: 2027年12月〇日)は、そのまま表示する
+    date: start ? fmt(start, MD) : C.startsAt,
+    datetime: !start ? C.startsAt : `${fmt(start, { year: "numeric", ...MD })} ${fmt(start, { hour: "numeric", minute: "2-digit" })}から`,
     deadlineText: limit && fmt(limit, MD) + "まで",
   };
   document.querySelectorAll("[data-t]").forEach((e) => { if (text[e.dataset.t]) e.textContent = text[e.dataset.t]; });
@@ -104,7 +116,11 @@
     const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
     busy = $("send").disabled = true;
     $("send").textContent = "送信しています…";
-    try { await send(data); show(data); }
+    try {
+      const json = await send(data);
+      people(json ? json.count : shown + (data.attend === "出席" ? 1 : 0));
+      show(data);
+    }
     catch (err) {
       if (err.code === "closed") { busy = false; return lock(); }
       if (err.code === "token") fail("パスワードの確認が必要になりました。入力内容を控えてから、ページを開き直してください。");
@@ -123,6 +139,8 @@
   const enter = (json) => {
     if (json) { token = json.token; store(token); Object.assign(C, json.event); }
     run();
+    people(json && json.count);
+    watch();
     document.body.classList.remove("locked");
     gate.hidden = true;
   };

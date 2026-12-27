@@ -15,7 +15,7 @@ window.CONFIG = {
   payment: "",         // 例: "当日、受付で集めます"
 
   // 選択肢に出すクラス名
-  classes: ["1組", "2組", "3組", "4組"],
+  classes: ["A組", "B組", "C組", "D組"],
 
   afterParty: false,   // 二次会の出欠も聞くときは true
 
@@ -34,4 +34,5 @@ window.CONFIG = {
 
   // 見本モードで使う仮のパスワード。本物は書かないでください
   samplePasswords: ["たなか"],
+  sampleCount: 12, // 見本モードで表示する仮の参加人数
 };
