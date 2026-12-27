@@ -44,7 +44,7 @@
   const text = {
     ...C,
     // 日付として読めない書き方(例: 2027年12月〇日)は、そのまま表示する
-    date: start ? fmt(start, MD) : C.startsAt,
+    date: start ? fmt(start, MD) : C.startsAt && C.startsAt.split(/\s/)[0],
     datetime: !start ? C.startsAt : `${fmt(start, { year: "numeric", ...MD })} ${fmt(start, { hour: "numeric", minute: "2-digit" })}から`,
     deadlineText: limit && fmt(limit, MD) + "まで",
   };
@@ -53,6 +53,12 @@
   C.classes.forEach((c) => $("klass").add(new Option(c, c)));
   if (C.venueMapUrl) { $("map").href = C.venueMapUrl; $("map").hidden = false; }
   if (C.contactUrl) $("contact").href = C.contactUrl;
+  // LINE IDでも、LINEアプリで作った友だち追加のURLでもよい
+  const line = !C.lineId ? "" : C.lineId.startsWith("https://line.me/") ? C.lineId : "https://line.me/ti/p/~" + encodeURIComponent(C.lineId);
+  if (line) document.querySelectorAll("[data-line]").forEach((a) => { a.href = line; a.hidden = false; });
+  if ($("tel") && C.phone) { $("tel").href = "tel:" + C.phone.replace(/[^\d+]/g, ""); $("tel").textContent = "電話 " + C.phone; $("tel").hidden = false; }
+  if ($("tel") && (line || C.phone) && !C.contactText) $("contact").hidden = true;
+  if ($("noAfter")) $("noAfter").hidden = Boolean(C.afterParty);
   $("after").hidden = $("after").disabled = !C.afterParty;
   $("demo").hidden = Boolean(C.endpoint);
 
@@ -65,7 +71,7 @@
   }
 
   const fail = (msg) => { $("fail").textContent = msg; $("fail").hidden = !msg; };
-  const contact = () => `幹事(${C.organizer || "〇〇"})までお問い合わせください。${C.contactText ? "連絡方法: " + C.contactText : ""}`;
+  const contact = () => `幹事(${C.organizer || "〇〇"})までお問い合わせください。${C.contactText ? "連絡方法: " + C.contactText : C.phone ? "電話: " + C.phone : ""}`;
   const lock = () => { $("send").disabled = true; $("send").textContent = "回答は締め切りました"; fail("回答の受付は終了しました。" + contact()); };
   if (closed()) lock();
 
@@ -96,6 +102,11 @@
       t.textContent = k; s.textContent = v; d.append(t, s); return d;
     }));
     $("stamp").textContent = data.attend;
+    if ($("lineBox")) {
+      $("lineBox").hidden = !line || data.attend === "欠席";
+      $("hello").textContent = `同窓会の件です。3年${data.klass}の${data.name}${data.maiden ? `(旧姓 ${data.maiden})` : ""}です。`;
+      $("copy").textContent = "コピー";
+    }
     if (!C.endpoint) $("doneTitle").textContent = "送信後の画面(見本)";
     $("doneText").textContent = !C.endpoint ? "実際には送信されていません。本番では、ここに受付完了のメッセージが出ます。"
       : { 出席: "当日お会いできるのを楽しみにしています。", 欠席: "ご連絡ありがとうございます。またの機会にお会いしましょう。", 未定: "予定が決まったら、締切までにもう一度回答してください。" }[data.attend];
@@ -128,6 +139,10 @@
     }
     busy = $("send").disabled = false;
     $("send").textContent = "回答を送る";
+  });
+  if ($("copy")) $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("hello").textContent); $("copy").textContent = "コピー済み"; }
+    catch { getSelection().selectAllChildren($("hello")); $("copy").textContent = "長押しでコピー"; }
   });
   $("again").addEventListener("click", () => { $("done").hidden = true; $("formView").hidden = false; el("name").focus(); });
   };

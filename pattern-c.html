@@ -61,6 +61,7 @@
     <div><dt>会場</dt><dd><span data-t="venueName">〇〇</span><small data-t="venueAddress">住所 〇〇</small><a id="map" target="_blank" rel="noopener" hidden>地図を見る</a></dd></div>
     <div><dt>会費</dt><dd><span data-t="fee">〇〇円</span><small data-t="payment">支払い方法 〇〇</small></dd></div>
     <div><dt>ご回答の締切</dt><dd><span data-t="deadlineText">〇月〇日(〇)まで</span><small id="count">締切まで あと<b>〇</b>日</small></dd></div>
+    <div class="wide" id="noAfter"><dt>二次会</dt><dd><small>幹事からのご用意はありません。各自でご自由にお楽しみください。</small></dd></div>
   </dl>
 </section>
 <section id="rsvp">
@@ -87,7 +88,7 @@
             <label><input type="radio" id="b2" name="after" value="不参加"><span>不参加</span></label>
             <label><input type="radio" id="b3" name="after" value="未定"><span>未定</span></label>
           </div><p class="err" id="e-after"></p></fieldset>
-        <div class="f"><label for="email">メールアドレス <i>任意</i></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="h-email e-email"><p class="hint" id="h-email">入力すると、回答の控えがメールで届きます。</p><p class="err" id="e-email"></p></div>
+        <div class="f"><label for="email">メールアドレス <i>任意</i></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="h-email e-email"><p class="hint" id="h-email">リマインドはLINEでお送りします。LINEを使わない方は、こちらにご連絡先を入力してください。</p><p class="err" id="e-email"></p></div>
         <div class="f"><label for="message">近況・メッセージ <i>任意</i></label><textarea id="message" name="message" rows="4" maxlength="500"></textarea></div>
         <div class="trap" aria-hidden="true"><label for="website">この欄は空のままにしてください</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <p class="hint">回答は、同窓会の連絡と準備のためだけに使います。</p>
@@ -99,6 +100,12 @@
       <p class="stamp" id="stamp" aria-hidden="true"></p>
       <h2 id="doneTitle">回答を受け付けました</h2>
       <p id="doneText"></p>
+      <div id="lineBox" class="line" hidden>
+        <h3>幹事とLINEでつながってください</h3>
+        <p>開催が近づいたら、LINEでリマインドをお送りします。友だち追加のあと、次の文を送ってください。</p>
+        <p class="copy"><span id="hello"></span><button type="button" id="copy">コピー</button></p>
+        <a class="btn" data-line target="_blank" rel="noopener">LINEで友だち追加</a>
+      </div>
       <dl id="summary"></dl>
       <button id="again" type="button" class="sub">回答を変更する</button>
     </div>
@@ -110,6 +117,7 @@
   <h2>お問い合わせ</h2>
   <p>幹事 <span data-t="organizer">〇〇</span></p>
   <p><a id="contact" data-t="contactText">連絡方法 〇〇</a></p>
+  <p class="ways"><a class="btn" data-line target="_blank" rel="noopener" hidden>LINEで連絡する</a><a class="btn tel" id="tel" hidden></a></p>
 </footer>
 <noscript><p class="fail">このページを開くにはJavaScriptが必要です。ブラウザの設定をご確認ください。</p></noscript>
 <script src="config.js"></script>
