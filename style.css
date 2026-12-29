@@ -76,19 +76,18 @@ dl{max-width:980px;margin:34px auto 0}
 .looks{max-width:1000px;margin:26px auto;display:grid;gap:24px}
 .look{background:#fffefb;padding:clamp(24px,4vw,40px) clamp(14px,3vw,36px);outline:1px solid var(--line);outline-offset:-7px}
 .look h3{margin:0 0 10px;font-weight:600;font-size:26px;letter-spacing:.1em;color:var(--main)}
-.fig svg{display:block;width:100%;max-height:440px;margin:auto}
+.fig svg{display:block;width:100%;max-height:500px;margin:auto}
 .look dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 10px;margin:34px 0 0;border:0}
 .tip{position:relative;border:1px solid #cf8c8f;border-radius:18px;padding:26px 6px 12px;display:grid;place-content:center;font-size:15.5px;line-height:1.7}
 .tip dt{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--main);color:#fff;border-radius:99px;padding:3px 16px;font-size:15px}
 .tip small{font-size:13.5px}
-.t7{grid-column:1/-1}
 @media(min-width:760px){
 .look{display:grid;grid-template-columns:190px 1fr 190px;gap:0 24px}
 .look h3{grid-column:1/-1;margin-bottom:26px}
 .look dl{display:contents}
-.fig{grid-column:2;grid-row:2/4;align-self:center;margin-bottom:30px}
+.fig{grid-column:2;grid-row:2/5;align-self:center;margin-bottom:30px}
 .tip{margin-bottom:30px;min-height:136px}
-.t1,.t2,.t3{grid-column:1}.t4,.t5,.t6{grid-column:3}.t7{grid-column:2;grid-row:4;width:230px;justify-self:center}
+.t1,.t2,.t3{grid-column:1}.t4,.t5,.t6{grid-column:3}
 .t1,.t4{grid-row:2}.t2,.t5{grid-row:3}.t3,.t6{grid-row:4}
 }
 .dress p,.guest,.now p,.info small{text-wrap:balance;word-break:auto-phrase}

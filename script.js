@@ -60,6 +60,12 @@
   if ($("tel") && C.phone) { $("tel").href = "tel:" + C.phone.replace(/[^\d+]/g, ""); $("tel").textContent = "電話 " + C.phone; $("tel").hidden = false; }
   if ($("mail") && C.mail) { $("mail").href = "mailto:" + C.mail; $("mail").textContent = C.mail; $("mail").hidden = false; }
   if ($("tel") && (line || C.phone || C.mail) && !C.contactText) $("contact").hidden = true;
+  // 受付は開始の30分前から。開始時刻が書かれていれば、時刻で表示する
+  const time = /(\d{1,2}):(\d{2})/.exec(C.startsAt || "");
+  if ($("desk") && time) {
+    const m = time[1] * 60 + Number(time[2]) - 30;
+    $("desk").textContent = `受付は${Math.floor(m / 60)}時${m % 60 ? (m % 60) + "分" : ""}から`;
+  }
   if ($("noAfter")) $("noAfter").hidden = Boolean(C.afterParty);
   $("after").hidden = $("after").disabled = !C.afterParty;
   $("demo").hidden = Boolean(C.endpoint);
